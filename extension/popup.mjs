@@ -2,7 +2,13 @@ import {groups} from './detect.mjs'
 import {analyze,getRepo} from './github.mjs'
 const $=id=>document.getElementById(id)
 const labels=['','低','中','高']
-const icons={'Next.js':'nextjs',Vue:'vuejs','Tailwind CSS':'tailwindcss','Spring Boot':'spring',Vite:'vitejs'}
+const icons = {
+  'Next.js':'nextjs', Vue:'vuejs', 'Tailwind CSS':'tailwindcss', 'Spring Boot':'spring', Vite:'vitejs',
+  'C++':'cplusplus', 'C#':'csharp', HTML:'html5', CSS:'css3', Nuxt:'nuxtjs', SvelteKit:'svelte',
+  'React Native':'reactnative', Cypress:'cypressio', 'Docker Compose':'docker',
+  'GitHub Actions':'githubactions', 'GitLab CI':'gitlab', 'VS Code':'vscode',
+  Husky:null, VitePress:null, Supertest:null, Prettier:null, Dependabot:null, Renovate:null
+}
 function el(tag,text,cls) {
   const n=document.createElement(tag)
   if(text)n.textContent=text
@@ -11,12 +17,13 @@ function el(tag,text,cls) {
 }
 function card(item,base) {
   const detail=el('details'), title=el('summary')
-  if(item.group!==4){
+  const logo = Object.hasOwn(icons,item.name) ? icons[item.name] : item.name.toLowerCase()
+  if(logo && (item.group!==4 || item.name==='VS Code')){
     const icon=el('img')
     icon.alt=''
-    icon.src='icons/'+(icons[item.name]||item.name.toLowerCase())+'.svg'
+    icon.src='icons/'+logo+'.svg'
     title.append(icon)
-  } else title.append(el('span','⌘','glyph'))
+  } else title.append(el('span',item.group===4?'⌘':item.name.slice(0,2),'glyph'))
   title.append(el('span',item.name),el('span','信頼度 '+labels[item.level],'badge l'+item.level))
   const list=el('ul')
   for(const e of item.evidence){
@@ -43,7 +50,8 @@ async function run(){
     $('repo').textContent=slug
     const data=await analyze(repo.owner,repo.repo)
     $('status').textContent='既定ブランチ · '+data.sha.slice(0,7)+' · '+data.results.length+' 件の候補'
-    for(const [i,name] of groups.entries()){
+    for(const i of [0,1,2,5,3,6,4]){
+      const name = groups[i]
       const items=data.results.filter(row=>row.group===i)
       if(!items.length && i!==4)continue
       const section=el('section',null,i===4?'ai':'')
