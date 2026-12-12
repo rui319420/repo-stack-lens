@@ -2,11 +2,46 @@
 
 GitHub の公開リポジトリを開き、Chrome のツールバーから拡張を押すと、既定ブランチの技術スタックをロゴ付きで表示します。各候補をクリックすると、判定に使ったファイルを固定コミットで開けます。
 
+## Chrome に手動でインストールする（デベロッパーモード）
+
+PC 版 Chrome に直接登録して使えます。ビルドや Node.js のインストールは不要です。
+
+1. [最新版の ZIP をダウンロード](https://github.com/rui319420/repo-stack-lens/archive/refs/heads/main.zip)し、保存しておきたい場所に展開します。すでに Git でクローンしている場合は、そのフォルダーを使えます。
+2. Chrome のアドレスバーに `chrome://extensions/` と入力して開きます。
+3. 右上の **「デベロッパー モード」** をオンにします。
+4. **「パッケージ化されていない拡張機能を読み込む」** をクリックします。
+5. 展開先の **`repo-stack-lens-main/extension`** フォルダーを選択します。目印は、フォルダーを開いた直下に [manifest.json](extension/manifest.json) があることです。
+6. 拡張機能の一覧に **Repo Stack Lens** が表示され、有効になっていれば登録完了です。
+
+Chrome は登録したフォルダーからファイルを読み込むため、利用中はその場所に保管してください。
+
 ## 使い方
 
-1. Chrome で `chrome://extensions` を開き、デベロッパーモードを有効にします。
-2. 「パッケージ化されていない拡張機能を読み込む」で、このプロジェクトの `extension` フォルダーを選びます。ビルドは不要です。
-3. [Pinia](https://github.com/vuejs/pinia) などの公開リポジトリで「Repo Stack Lens」を開きます。
+1. [Pinia](https://github.com/vuejs/pinia) など、GitHub の公開リポジトリを開きます。
+2. Chrome 右上の拡張機能メニュー（パズルのアイコン）から **Repo Stack Lens** をクリックします。ピン留めすると、次回からツールバーのアイコンで起動できます。
+3. ポップアップで技術名をクリックすると、判定の根拠とファイルへのリンクが表示されます。
+
+## 手動でインストールした拡張機能を更新する
+
+最新版の ZIP を展開し、登録済みの `extension` フォルダーの中身を最新版に差し替えます。Git でクローンした場合は、リポジトリのルートで `git pull --ff-only` を実行します。
+
+更新後は `chrome://extensions/` を開き、**Repo Stack Lens** のカードにある再読み込みボタン（丸い矢印）をクリックしてください。
+
+[Chrome 公式のインストール・再読み込み手順](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world?hl=ja#load-unpacked)
+
+## 検出できる技術スタック・開発ツール一覧
+
+開発環境や AI 関連の設定を含め、**7 カテゴリ・全 100 種類**に対応しています。カテゴリはポップアップの表示順です。
+
+| カテゴリ | 件数 | 検出対象 |
+|---|---:|---|
+| 言語 | 16 | JavaScript、TypeScript、Java、Python、Rust、Go、C、C++、C#、Kotlin、Swift、PHP、Ruby、Dart、HTML、CSS |
+| フレームワーク・ライブラリ | 23 | React、Vue、Next.js、Nuxt、Svelte、SvelteKit、Astro、Angular、Express、Spring Boot、NestJS、Fastify、Laravel、Rails、Tailwind CSS、Redux、Axios、React Native、Flutter、Electron、Unity、Godot、VitePress |
+| データベース・サービス | 10 | PostgreSQL、MySQL、SQLite、MongoDB、Redis、Prisma、Sequelize、Mongoose、Supabase、Firebase |
+| インフラ・デプロイ | 8 | Docker、Docker Compose、Terraform、Helm、Nginx、Vercel、Netlify、Cloudflare |
+| 開発ツール | 21 | Vite、Rollup、Webpack、Vitest、Mocha、Supertest、Jest、Playwright、Cypress、ESLint、Prettier、npm、pnpm、Yarn、Bun、Composer、Gradle、Maven、CMake、Husky、Storybook |
+| CI/CD | 6 | GitHub Actions、GitLab CI、CircleCI、Jenkins、Dependabot、Renovate |
+| 開発環境・AIツール | 16 | VS Code、JetBrains IDE、Dev Containers、Cursor、Windsurf、Kiro、Codex、Claude Code、GitHub Copilot、Gemini CLI、Cline、Roo Code、Aider、OpenCode、MCP、エージェント向け指示 |
 
 ## 判定の読み方
 
@@ -22,7 +57,7 @@ GitHub の公開リポジトリを開き、Chrome のツールバーから拡張
 
 ## ファイル名と隠しフォルダによる検出
 
-開発環境を含めて100種類の候補に対応します。以下の判定には取得済みのファイル一覧を使います。設定ファイルの中身を追加で取得する必要はありません。
+以下の判定には取得済みのファイル一覧を使います。設定ファイルの中身を追加で取得する必要はありません。
 
 | カテゴリ | 判定例 |
 |---|---|
