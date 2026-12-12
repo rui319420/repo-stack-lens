@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Repo Stack Lens",
+  "version": "1.0.0",
+  "description": "GitHub の公開リポジトリで、技術スタックとその根拠を確認できます。",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "技術スタックを解析"
+  }
+}
